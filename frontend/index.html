@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>文档智能抽取系统</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <header class="header">
+        <div class="header-inner">
+            <div class="logo"><span>◆</span> 文档智能抽取</div>
+            <nav class="nav">
+                <a href="/" class="active">首页</a>
+                <a href="/settings">设置</a>
+                <a href="javascript:;" onclick="showGuide()" class="guide-link">使用说明</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="main">
+        <div class="page-title">
+            <h1>智能文档数据提取</h1>
+            <p>上传发票、合同、收据，AI 自动识别并提取关键信息</p>
+        </div>
+
+        <div class="upload-zone" id="uploadZone">
+            <div class="upload-icon">↑</div>
+            <h2>拖拽文件到这里</h2>
+            <p>或点击选择文件 · 支持 PDF、PNG、JPG、TIFF</p>
+            <input type="file" id="fileInput" multiple accept=".pdf,.png,.jpg,.jpeg,.tiff,.tif" hidden>
+        </div>
+
+        <div class="upload-actions">
+            <button class="btn btn-primary" id="uploadBtn" disabled>上传并处理</button>
+            <button class="btn btn-secondary" id="clearBtn">清空</button>
+        </div>
+
+        <div class="selected-files" id="selectedFiles"></div>
+
+        <section class="tasks-section">
+            <div class="section-header">
+                <h2>任务列表</h2>
+                <div class="filter">
+                    <select id="statusFilter">
+                        <option value="">全部</option>
+                        <option value="pending">等待中</option>
+                        <option value="processing">处理中</option>
+                        <option value="completed">已完成</option>
+                        <option value="failed">失败</option>
+                    </select>
+                    <button class="btn btn-secondary btn-sm" id="refreshBtn">刷新</button>
+                    <button class="btn btn-danger btn-sm" id="clearAllBtn">清空</button>
+                    <button class="btn btn-primary btn-sm" id="exportSelectedBtn" disabled>导出</button>
+                </div>
+            </div>
+
+            <div class="tasks-list" id="tasksList">
+                <div class="empty-state">暂无任务，上传文件开始处理</div>
+            </div>
+
+            <div class="pagination" id="pagination"></div>
+        </section>
+
+        <section class="result-section" id="resultSection" style="display: none;">
+            <div class="result-header">
+                <h2>提取结果</h2>
+                <button class="btn btn-secondary btn-sm" id="closeResultBtn">关闭</button>
+            </div>
+
+            <div class="result-info" id="resultInfo"></div>
+            <div class="result-fields" id="resultFields"></div>
+            <div class="result-actions">
+                <button class="btn btn-primary" id="exportBtn">导出 Excel</button>
+                <button class="btn btn-secondary" id="exportJsonBtn">导出 JSON</button>
+            </div>
+        </section>
+    </main>
+
+    <!-- 使用说明弹窗 -->
+    <div class="modal-overlay" id="guideModal" style="display: none;">
+        <div class="modal">
+            <div class="modal-header">
+                <h2>使用说明</h2>
+                <button class="modal-close" onclick="closeGuide()">×</button>
+            </div>
+            <div class="modal-content">
+                <div class="guide-item">
+                    <div class="guide-num">1</div>
+                    <div class="guide-text">
+                        <strong>配置 AI</strong>
+                        <p>点击右上角「设置」，选择 AI 服务商（DeepSeek / MiniMax / 智谱AI / Kimi / 通义千问 / Ollama），填入 API Key 并保存</p>
+                    </div>
+                </div>
+                <div class="guide-item">
+                    <div class="guide-num">2</div>
+                    <div class="guide-text">
+                        <strong>上传文档</strong>
+                        <p>拖拽或点击上传 PDF、图片文件，支持批量选择多个文件同时上传</p>
+                    </div>
+                </div>
+                <div class="guide-item">
+                    <div class="guide-num">3</div>
+                    <div class="guide-text">
+                        <strong>自动处理</strong>
+                        <p>系统自动识别文档类型（发票/合同/收据），AI 提取关键字段</p>
+                    </div>
+                </div>
+                <div class="guide-item">
+                    <div class="guide-num">4</div>
+                    <div class="guide-text">
+                        <strong>导出结果</strong>
+                        <p>勾选多个任务，点击「导出」可将同一类型文档导出到同一个 Sheet</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="toast" id="toast"></div>
+
+    <div class="loading-overlay" id="loadingOverlay" style="display: none;">
+        <div class="spinner"></div>
+        <p id="loadingText">处理中...</p>
+    </div>
+
+    <footer class="footer">
+        <p>财务资产管理部内部搭建应用 · 仅供测试交流使用</p>
+        <p>交流致电：☎️ 3166143</p>
+    </footer>
+
+    <script src="js/app.js"></script>
+    <script>
+        function showGuide() {
+            document.getElementById('guideModal').style.display = 'flex';
+        }
+        function closeGuide() {
+            document.getElementById('guideModal').style.display = 'none';
+        }
+        document.getElementById('guideModal').addEventListener('click', function(e) {
+            if (e.target === this) closeGuide();
+        });
+    </script>
+</body>
+</html>

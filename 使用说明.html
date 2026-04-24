@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>文档智能抽取系统 - 使用说明</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', sans-serif;
+            background: #F0F4F8;
+            color: #333;
+            line-height: 1.8;
+            padding: 20px;
+        }
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 24px;
+            padding: 48px 56px;
+            box-shadow: 0 12px 48px rgba(0,0,0,0.08);
+        }
+        h1 {
+            font-size: 32px;
+            font-weight: 700;
+            margin-bottom: 8px;
+            color: #1A1A1A;
+        }
+        .version {
+            color: #666;
+            font-size: 14px;
+            margin-bottom: 32px;
+        }
+        h2 {
+            font-size: 22px;
+            font-weight: 600;
+            margin: 48px 0 20px;
+            padding-bottom: 16px;
+            border-bottom: 3px solid #0057FF;
+        }
+        h3 {
+            font-size: 18px;
+            font-weight: 600;
+            margin: 32px 0 16px;
+            color: #1A1A1A;
+        }
+        .step-box {
+            background: linear-gradient(135deg, #F8FAFF 0%, #EEF2FF 100%);
+            border-radius: 16px;
+            padding: 28px;
+            margin: 20px 0;
+            border: 1px solid #E0E7FF;
+        }
+        .highlight {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 28px 32px;
+            border-radius: 16px;
+            margin: 32px 0;
+        }
+        .highlight h3 { color: white; margin-top: 0; }
+        .highlight p { color: rgba(255,255,255,0.95); }
+        .warning {
+            background: #FFF8E6;
+            border: 1px solid #FFD966;
+            border-radius: 12px;
+            padding: 20px 24px;
+            margin: 20px 0;
+        }
+        .warning strong { color: #B45309; }
+        .success {
+            background: #E8F5E9;
+            border: 1px solid #A5D6A7;
+            border-radius: 12px;
+            padding: 20px 24px;
+            margin: 20px 0;
+        }
+        .success strong { color: #2E7D32; }
+        .error-box {
+            background: #FFEBEE;
+            border: 1px solid #EF9A9A;
+            border-radius: 12px;
+            padding: 20px 24px;
+            margin: 20px 0;
+        }
+        .error-box strong { color: #C62828; }
+        .question {
+            background: #F8FAFA;
+            border-radius: 12px;
+            padding: 20px 24px;
+            margin: 16px 0;
+            border-left: 4px solid #0057FF;
+        }
+        .question .q { font-weight: 600; color: #333; margin-bottom: 10px; }
+        .question .a { color: #555; font-size: 14px; }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            font-size: 14px;
+            border-radius: 12px;
+            overflow: hidden;
+        }
+        th, td {
+            text-align: left;
+            padding: 14px 18px;
+            border: 1px solid #E8E8E8;
+        }
+        th { background: #F5F7FA; font-weight: 600; }
+        ul { padding-left: 24px; color: #555; font-size: 15px; }
+        ul li { margin: 12px 0; }
+        code {
+            background: #E8F0FE;
+            padding: 4px 12px;
+            border-radius: 6px;
+            font-family: Consolas, monospace;
+            font-size: 14px;
+            color: #0057FF;
+        }
+        .flow {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            margin: 32px 0;
+            flex-wrap: wrap;
+        }
+        .flow span {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 10px 20px;
+            border-radius: 25px;
+            font-size: 14px;
+        }
+        .flow .arrow { color: #999; font-size: 20px; }
+        .file-list {
+            background: #F5F7FA;
+            border-radius: 12px;
+            padding: 20px;
+            margin: 20px 0;
+        }
+        .file-list li {
+            margin: 8px 0;
+            font-family: Consolas, monospace;
+            color: #333;
+        }
+        a { color: #0057FF; text-decoration: none; }
+        a:hover { text-decoration: underline; }
+        .footer {
+            text-align: center;
+            margin-top: 56px;
+            padding-top: 32px;
+            border-top: 2px solid #EEE;
+            color: #999;
+            font-size: 14px;
+        }
+        .tip {
+            background: #F3E8FF;
+            border: 1px solid #DDB6F2;
+            border-radius: 12px;
+            padding: 20px 24px;
+            margin: 20px 0;
+        }
+        .tip strong { color: #7C3AED; }
+        .bat-file {
+            background: #1E1E1E;
+            color: #D4D4D4;
+            padding: 16px 24px;
+            border-radius: 8px;
+            font-family: Consolas, monospace;
+            font-size: 14px;
+            margin: 12px 0;
+            border: 1px solid #333;
+        }
+        .bat-file .comment { color: #6A9955; }
+        .bat-file .filename { color: #4EC9B0; }
+        .two-col {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin: 20px 0;
+        }
+        .col-box {
+            background: linear-gradient(135deg, #F8FAFF 0%, #EEF2FF 100%);
+            border-radius: 16px;
+            padding: 24px;
+            border: 1px solid #E0E7FF;
+        }
+        .col-box h3 { margin-top: 0; font-size: 16px; }
+        .col-box p { font-size: 14px; color: #555; }
+        .col-box .icon { font-size: 32px; margin-bottom: 12px; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>📄 文档智能抽取系统</h1>
+        <p class="version">版本 1.0.0 · 开箱即用版 · 财务资产管理部内部搭建</p>
+
+        <!-- 一键启动 -->
+        <h2>🚀 快速开始（新电脑 3 步搞定）</h2>
+
+        <div class="step-box">
+            <p><strong>第 1 步：</strong>把整个文件夹复制到新电脑</p>
+            <p style="margin-top: 16px;"><strong>第 2 步：</strong>双击 <code>启动器.bat</code>（推荐）或 <code>安装向导.bat</code></p>
+            <p style="margin-top: 16px;"><strong>第 3 步：</strong>等待黑窗口显示"Uvicorn running on http://127.0.0.1:3000"后，打开浏览器访问 <code>http://localhost:3000</code></p>
+        </div>
+
+        <div class="two-col">
+            <div class="col-box">
+                <div class="icon">🎯</div>
+                <h3>推荐：启动器.bat</h3>
+                <p>直接启动服务，适合已安装过 Python 的电脑。如果双击后报错"python 不是内部命令"，请用下面的「安装向导.bat」。</p>
+            </div>
+            <div class="col-box">
+                <div class="icon">🛠️</div>
+                <h3>备选：安装向导.bat</h3>
+                <p>首次使用会自动下载 Python 环境和依赖（约 25MB）。适合没有任何 Python 环境的全新电脑。</p>
+            </div>
+        </div>
+
+        <div class="success">
+            <strong>✅ 正常运行后：</strong>黑窗口保持打开 → 浏览器访问 <code>http://localhost:3000</code> 即可使用。关闭黑窗口 = 关闭服务。
+        </div>
+
+        <!-- 这是什么 -->
+        <h2>❓ 这是什么？</h2>
+
+        <div class="highlight">
+            <h3>✨ 文档智能抽取系统</h3>
+            <p style="font-size: 18px; margin-top: 12px;">自动从发票、合同、收据等文档中提取关键信息</p>
+            <p style="margin-top: 12px;">上传文件 → AI自动识别 → 导出Excel</p>
+        </div>
+
+        <!-- 使用流程 -->
+        <h2>📋 使用流程</h2>
+        <div class="flow">
+            <span>📂 双击启动器.bat</span>
+            <span class="arrow">→</span>
+            <span>🤖 配置AI（必须）</span>
+            <span class="arrow">→</span>
+            <span>📤 上传文件</span>
+            <span class="arrow">→</span>
+            <span>📊 导出Excel</span>
+        </div>
+
+        <!-- 配置AI -->
+        <h2>🤖 配置AI（必须！）</h2>
+
+        <div class="warning">
+            <strong>⚠️ 重要：</strong>不配置AI，系统无法提取任何数据！首次使用必须完成这一步！
+        </div>
+
+        <h3>支持的AI服务商（推荐 DeepSeek，性价比最高）</h3>
+        <table>
+            <tr>
+                <th>服务商</th>
+                <th>推荐理由</th>
+                <th>获取API Key</th>
+            </tr>
+            <tr>
+                <td><strong>🥇 DeepSeek</strong></td>
+                <td>性价比最高 · 国产深度学习</td>
+                <td><a href="https://platform.deepseek.com/api_key" target="_blank">platform.deepseek.com</a></td>
+            </tr>
+            <tr>
+                <td><strong>🥈 智谱AI</strong></td>
+                <td>清华系 · 中文理解强</td>
+                <td><a href="https://open.bigmodel.cn/" target="_blank">open.bigmodel.cn</a></td>
+            </tr>
+            <tr>
+                <td><strong>🥉 通义千问</strong></td>
+                <td>阿里云大厂 · 稳定可靠</td>
+                <td><a href="https://dashscope.console.aliyun.com/" target="_blank">阿里云百炼</a></td>
+            </tr>
+        </table>
+
+        <h3>配置步骤（只需配置一次）</h3>
+        <ol style="padding-left: 24px; color: #555;">
+            <li style="margin: 12px 0;">打开浏览器访问 <code>http://localhost:3000</code></li>
+            <li style="margin: 12px 0;">点击右上角「设置」</li>
+            <li style="margin: 12px 0;">选择服务商，填入API Key</li>
+            <li style="margin: 12px 0;">点击「测试连接」→ 显示成功后点击「保存」</li>
+        </ol>
+
+        <div class="tip">
+            <strong>💰 需要花钱吗？</strong>每家都有免费额度，DeepSeek每月约100元，个人使用完全够用！
+        </div>
+
+        <!-- 上传文件 -->
+        <h2>📤 上传文件</h2>
+        <p>支持的格式：<code>.pdf</code> <code>.png</code> <code>.jpg</code> <code>.jpeg</code> <code>.tiff</code></p>
+        <p style="margin-top: 12px;">拖拽文件到上传区域，或点击选择文件</p>
+
+        <!-- 文件夹说明 -->
+        <h2>📁 文件夹里都是什么？</h2>
+        <div class="file-list">
+            <ul>
+                <li><strong class="filename">启动器.bat</strong> <span style="color:#666;font-size:13px;">← 推荐双击这个启动</span></li>
+                <li><strong class="filename">安装向导.bat</strong> <span style="color:#666;font-size:13px;">← 首次使用会自动装Python环境</span></li>
+                <li><strong class="filename">使用说明.html</strong> <span style="color:#666;font-size:13px;">← 本说明文档</span></li>
+                <li><strong class="filename">README.md</strong> <span style="color:#666;font-size:13px;">← 简要说明</span></li>
+                <li><strong>backend/</strong> <span style="color:#666;font-size:13px;">后端代码（不要删除或修改）</span></li>
+                <li><strong>frontend/</strong> <span style="color:#666;font-size:13px;">前端界面（不要删除或修改）</span></li>
+                <li><strong>data/</strong> <span style="color:#666;font-size:13px;">数据存储</span></li>
+                <li><strong>runtime/</strong> <span style="color:#666;font-size:13px;">Python环境（安装向导.bat 首次运行后会出现）</span></li>
+            </ul>
+        </div>
+
+        <!-- 常见问题 -->
+        <h2>❓ 常见问题</h2>
+
+        <div class="question">
+            <div class="q">Q: 双击启动器.bat 后黑窗口一闪就消失了？</div>
+            <div class="a">可能原因：1) Python 没装 2) Python 没加到环境变量。解决：双击「安装向导.bat」代替，它会自动安装 Python 环境。</div>
+        </div>
+
+        <div class="question">
+            <div class="q">Q: 为什么处理状态一直显示"处理中"？</div>
+            <div class="a">可能原因：AI响应慢或网络问题。建议等待1-2分钟。如果一直这样，检查AI配置是否正确，API Key是否有额度。</div>
+        </div>
+
+        <div class="question">
+            <div class="q">Q: 为什么提取结果为空？</div>
+            <div class="a">可能原因：图片不清晰、文件损坏、或AI未正确配置。尝试：1)检查AI配置 2)重新上传清晰的图片 3)检查文件是否能正常打开。</div>
+        </div>
+
+        <div class="question">
+            <div class="q">Q: 上传的文件存在哪里？</div>
+            <div class="a">文件存储在本地 <code>data/uploads</code> 文件夹，<strong>不会上传到外部服务器</strong>。只有内容会发送给AI API来识别。</div>
+        </div>
+
+        <div class="question">
+            <div class="q">Q: 关闭黑色窗口后还能用吗？</div>
+            <div class="a">不能！关闭黑色窗口就是关闭了服务。重新双击「启动器.bat」即可。</div>
+        </div>
+
+        <div class="question">
+            <div class="q">Q: 换了电脑怎么用？</div>
+            <div class="a">把整个文件夹复制到新电脑 → 双击「启动器.bat」或「安装向导.bat」→ 等待启动 → 打开浏览器访问 <code>http://localhost:3000</code></div>
+        </div>
+
+        <!-- 常见错误 -->
+        <h2>⚠️ 常见错误及解决方法</h2>
+
+        <div class="error-box">
+            <strong>错误：端口3000被占用</strong>
+            <p style="margin-top: 8px;">解决方法：重启电脑后，再双击「启动器.bat」。或者用 <code>netstat -ano | findstr :3000</code> 查找占用端口的进程，手动结束它。</p>
+        </div>
+
+        <div class="error-box">
+            <strong>错误：下载Python失败</strong>
+            <p style="margin-top: 8px;">解决方法：检查网络连接，或手动下载 Python 3.11.9 并添加到PATH，然后双击「启动器.bat」。</p>
+        </div>
+
+        <div class="error-box">
+            <strong>错误：依赖安装失败</strong>
+            <p style="margin-top: 8px;">解决方法：关闭杀毒软件/ VPN后重试，或右键「安装向导.bat」选择「以管理员身份运行」。</p>
+        </div>
+
+        <div class="error-box">
+            <strong>错误：python 不是内部或外部命令</strong>
+            <p style="margin-top: 8px;">解决方法：Python 没装或没加到环境变量。双击「安装向导.bat」，它会自动下载安装 Python 环境。</p>
+        </div>
+
+        <!-- 技术支持 -->
+        <div class="footer">
+            <p style="font-size: 18px; margin-bottom: 16px;"><strong>📞 如有疑问，请联系：3166143</strong></p>
+            <p>文档智能抽取系统 v1.0.0</p>
+            <p>财务资产管理部内部搭建应用 · 仅供测试交流使用</p>
+        </div>
+    </div>
+</body>
+</html>

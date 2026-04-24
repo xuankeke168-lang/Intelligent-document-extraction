@@ -1,0 +1,26 @@
+# 数据目录（运行时生成）
+data/uploads/
+data/exports/
+data/*.db
+
+# Python 运行时（通过安装向导自动下载）
+runtime/
+
+# Python
+__pycache__/
+*.py[cod]
+*.pyc
+.pytest_cache/
+*.egg-info/
+
+# IDE
+.vscode/
+.idea/
+
+# 系统文件
+.DS_Store
+Thumbs.db
+
+# 临时文件
+*.tmp
+*.log

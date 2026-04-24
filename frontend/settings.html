@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI设置 - 文档智能抽取系统</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <header class="header">
+        <div class="header-inner">
+            <div class="logo"><span>◆</span> 文档智能抽取</div>
+            <nav class="nav">
+                <a href="/">首页</a>
+                <a href="/settings" class="active">设置</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="main">
+        <div class="page-title">
+            <h1>AI 配置</h1>
+            <p>选择您的 AI 服务商并配置 API 密钥</p>
+        </div>
+
+        <div class="upload-zone" style="padding: 40px; text-align: left; cursor: default;">
+            <h2 style="font-size: 16px; margin-bottom: 24px;">选择 AI 提供商</h2>
+            <div id="providerCards" style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px;"></div>
+        </div>
+
+        <div class="upload-zone" style="padding: 40px; text-align: left; cursor: default; margin-top: 24px;">
+            <h2 id="configTitle" style="font-size: 16px; margin-bottom: 24px;">DeepSeek 配置</h2>
+
+            <form id="configForm">
+                <div style="display: grid; gap: 20px;">
+                    <div>
+                        <label style="display: block; font-size: 12px; font-weight: 500; color: var(--text-secondary); margin-bottom: 8px;">配置名称</label>
+                        <input type="text" id="configName" placeholder="例如：DeepSeek官方" required style="width: 100%; padding: 12px 16px; border: 1px solid var(--border); border-radius: var(--radius); font-size: 14px; outline: none; box-sizing: border-box;">
+                    </div>
+
+                    <div id="apiUrlGroup">
+                        <label style="display: block; font-size: 12px; font-weight: 500; color: var(--text-secondary); margin-bottom: 8px;">API 地址</label>
+                        <input type="text" id="apiUrl" placeholder="https://api.deepseek.com/v1" style="width: 100%; padding: 12px 16px; border: 1px solid var(--border); border-radius: var(--radius); font-size: 14px; outline: none; box-sizing: border-box;">
+                        <span class="hint" style="display: block; font-size: 12px; color: var(--text-tertiary); margin-top: 6px;"></span>
+                    </div>
+
+                    <div id="apiKeyGroup">
+                        <label style="display: block; font-size: 12px; font-weight: 500; color: var(--text-secondary); margin-bottom: 8px;">API Key</label>
+                        <div style="display: flex; gap: 8px;">
+                            <input type="password" id="apiKey" placeholder="sk-xxxxxxxxxxxxxxxx" style="flex: 1; padding: 12px 16px; border: 1px solid var(--border); border-radius: var(--radius); font-size: 14px; outline: none; box-sizing: border-box; min-width: 0;">
+                            <button type="button" id="toggleApiKey" style="padding: 0 16px; border: 1px solid var(--border); border-radius: var(--radius); background: var(--bg); cursor: pointer; font-size: 14px; flex-shrink: 0;">👁</button>
+                        </div>
+                        <span id="apiKeyHint" class="hint" style="display: block; font-size: 12px; color: var(--text-tertiary); margin-top: 6px;"></span>
+                    </div>
+
+                    <div>
+                        <label style="display: block; font-size: 12px; font-weight: 500; color: var(--text-secondary); margin-bottom: 8px;">模型名称</label>
+                        <input type="text" id="modelName" placeholder="deepseek-chat" style="width: 100%; padding: 12px 16px; border: 1px solid var(--border); border-radius: var(--radius); font-size: 14px; outline: none; box-sizing: border-box;">
+                        <span id="modelHint" class="hint" style="display: block; font-size: 12px; color: var(--text-tertiary); margin-top: 6px;"></span>
+                    </div>
+
+                    <div>
+                        <label style="display: block; font-size: 12px; font-weight: 500; color: var(--text-secondary); margin-bottom: 8px;">优先级</label>
+                        <input type="number" id="priority" value="100" min="0" max="1000" style="width: 100%; padding: 12px 16px; border: 1px solid var(--border); border-radius: var(--radius); font-size: 14px; outline: none; box-sizing: border-box;">
+                    </div>
+
+                    <!-- 测试结果 -->
+                    <div id="testResult" class="test-result-box" style="display: none;">
+                        <span id="testResultContent"></span>
+                    </div>
+
+                    <div style="display: flex; gap: 12px; margin-top: 8px;">
+                        <button type="button" class="btn btn-secondary" id="testBtn" style="flex: 1; justify-content: center;">测试连接</button>
+                        <button type="submit" class="btn btn-primary" style="flex: 2; justify-content: center;">保存配置</button>
+                    </div>
+                </div>
+            </form>
+        </div>
+
+        <section class="tasks-section" style="margin-top: 48px;">
+            <div class="section-header">
+                <h2>已有配置</h2>
+            </div>
+            <div id="configsList">
+                <div class="empty-state">暂无配置</div>
+            </div>
+        </section>
+    </main>
+
+    <div class="toast" id="toast"></div>
+
+    <div class="loading-overlay" id="loadingOverlay" style="display: none;">
+        <div class="spinner"></div>
+        <p id="loadingText">加载中...</p>
+    </div>
+
+    <footer class="footer">
+        <p>财务资产管理部内部搭建应用 · 仅供测试交流使用</p>
+        <p>交流致电：☎️ 3166143</p>
+    </footer>
+
+    <script src="js/settings.js"></script>
+</body>
+</html>

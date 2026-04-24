@@ -1,0 +1,8 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(rm -rf \"F:/yecaironghe/jiegouhua/doc-extractor/app/data/uploads/2026\")",
+      "Bash(rm -rf \"F:/yecaironghe/jiegouhua/doc-extractor/app/data/exports/*\")"
+    ]
+  }
+}
