@@ -3,6 +3,10 @@ data/uploads/
 data/exports/
 data/*.db
 
+# Claude 配置（本地个人设置）
+.claude/settings.local.json
+.claude/
+
 # Python 运行时（通过安装向导自动下载）
 runtime/
 
